@@ -38,13 +38,27 @@ int main(int argc, char *argv[]) {
 
     // Citim datele din fișier sau stdin
     int data_size = 0;
-    float* input_data = read_signal_data(data_source, &data_size);
+    double* input_data = NULL;
+	if(strstr(data_source, ".wav") != NULL) {
+		// Dacă sursa este un fișier WAV, folosim funcția specifică
+		input_data = read_wav_file(data_source, &data_size);
+		if (!input_data) {
+			fprintf(stderr, "Error: Could not read WAV file '%s'.\n", data_source);
+			return 1;
+		}
+	} else if (strcmp(data_source, "-") == 0) {
+		// Dacă sursa este stdin
+		input_data = read_signal_data("-", &data_size);
+	} else {
+		// Dacă sursa este un fișier text
+	input_data = read_signal_data(data_source, &data_size);
+	}
     if (!input_data) {
         fprintf(stderr, "Error: Could not read signal data.\n");
         return 1;
     }
 
-    float* output_data = malloc(data_size * sizeof(float));
+    double* output_data = malloc(data_size * sizeof(double));
     if (!output_data) {
         fprintf(stderr, "Error: Memory allocation failed.\n");
         free(input_data);

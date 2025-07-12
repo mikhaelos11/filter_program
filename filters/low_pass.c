@@ -14,7 +14,7 @@
 #define PI 3.14159265358979323846f
 
 // y[i] = alpha * x[i] + (1 - alpha) * y[i-1]
-void apply_low_pass(float* data, int size, float cutoff_freq, float sampling_period, float* output)
+void apply_low_pass(double* data, int size, float cutoff_freq, float sampling_period, double* output)
 	{
     if (cutoff_freq <= 0 || sampling_period <= 0) return;
 

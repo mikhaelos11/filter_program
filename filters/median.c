@@ -17,11 +17,11 @@ int compare_floats(const void* a, const void* b) {
     return (fa > fb) - (fa < fb);
 }
 
-void apply_median_filter(float* input, int size, int N, float* output) {
+void apply_median_filter(double* input, int size, int N, double* output) {
     if (N <= 1 || N % 2 == 0 || size < N) return;
 
     int m = N / 2;
-    float* window = malloc(N * sizeof(float));
+    double* window = malloc(N * sizeof(double));
     if (!window) return;
 
     for (int i = 0; i < size; i++) {
@@ -36,7 +36,7 @@ void apply_median_filter(float* input, int size, int N, float* output) {
                 window[count++] = input[idx];
         }
 
-        qsort(window, count, sizeof(float), compare_floats);
+        qsort(window, count, sizeof(double), compare_floats);
         output[i] = window[count / 2];
     }
 

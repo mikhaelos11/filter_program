@@ -1,5 +1,6 @@
 	//Moving Average (corect, ordin impar)
-./filter_program MovingAverage 5 0.01 semnal.txt
+
+
 	//Low Pass (frecvență de tăiere 300 Hz, eșantionare 44.1 kHz)
 ./filter_program LowPass 300 0.0000226757 semnal.txt
 	//High Pass (frecvență de tăiere 1000 Hz)

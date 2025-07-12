@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include "filters.h"
 
-void apply_moving_average(float* data, int size, int N, float* output) {
+void apply_moving_average(double* data, int size, int N, double* output) {
     if (N % 2 == 0 || N < 3) {
         fprintf(stderr, "Error: N must be an odd number greater than or equal to 3.\n");
         return;

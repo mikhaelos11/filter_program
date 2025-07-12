@@ -12,7 +12,7 @@
 
 #define PI 3.14159265358979323846f
 
-void apply_high_pass(float* input, int size, float cutoff_freq, float sampling_period, float* output) {
+void apply_high_pass(double* input, int size, float cutoff_freq, float sampling_period, double* output) {
     if (cutoff_freq <= 0 || sampling_period <= 0 || size < 2)
         return;
 

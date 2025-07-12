@@ -9,6 +9,6 @@
 #define UTILS_H_
 
 // Read data from file or stdin
-float* read_signal_data(const char* source, int* size_out);
-
+double* read_signal_data(const char* source, int* size_out);
+double* read_wav_file(const char* filename, int* num_samples);
 #endif /* UTILS_H_ */

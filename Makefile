@@ -1,25 +1,15 @@
-# Makefile - pentru proiectul de filtrare
+CC=gcc
+CFLAGS=-Wall -Wextra -std=c99 -IHeaders -I/mingw64/include
+LDFLAGS=-L/mingw64/lib -lsndfile
 
-# Compilator și opțiuni
-CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -IHeaders
+SRC=src/filter_program.c src/utils.c \
+    filters/median.c filters/moving_average.c \
+    filters/low_pass.c filters/band_pass.c filters/high_pass.c
 
-# Sursa principală și modulele
-SRC := $(wildcard src/*.c filters/*.c utils/*.c)
+TARGET=filter_program
 
-# Convertim sursele în obiecte
-OBJ = $(SRC:.c=.o)
+all:
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LDFLAGS)
 
-# Numele executabilului
-EXEC = filter_program
-
-# Ținta implicită
-all: $(EXEC)
-
-# Legare obiecte într-un executabil
-$(EXEC): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $(OBJ)
-
-# Curățare obiecte și executabil
 clean:
-	rm -f $(OBJ) $(EXEC)
+	rm -f $(TARGET) *.o src/*.o filters/*.o

@@ -12,11 +12,11 @@
 #define PI 3.14159265358979323846f
 
 // BPF = LPF( HPF(x) )
-void apply_band_pass(float* input, int size, float low_cut, float high_cut, float dt, float* output) {
+void apply_band_pass(double* input, int size, float low_cut, float high_cut, float dt, double* output) {
     if (low_cut <= 0 || high_cut <= 0 || dt <= 0 || size < 2 || low_cut >= high_cut) return;
 
     // temporarly buffer
-    float* temp = malloc(size * sizeof(float));
+    double* temp = malloc(size * sizeof(double));
     if (!temp) return;
 
     // === Step 1: High-Pass ===
