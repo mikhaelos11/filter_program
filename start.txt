@@ -1,0 +1,35 @@
+	//Moving Average (corect, ordin impar)
+./filter_program MovingAverage 5 0.01 semnal.txt
+	//Low Pass (frecvență de tăiere 300 Hz, eșantionare 44.1 kHz)
+./filter_program LowPass 300 0.0000226757 semnal.txt
+	//High Pass (frecvență de tăiere 1000 Hz)
+./filter_program HighPass 1000 0.0000226757 semnal.txt
+	//Bandpass (bandă între 80 și 1000 Hz)
+./filter_program Bandpass 80 1000 0.0000226757 semnal.txt
+	//Median (ordin 5)
+./filter_program Median 5 0.01 semnal.txt
+	
+	
+	
+	 Comenzi invalide – programul trebuie să afișeze eroare
+	 
+	Moving Average cu număr par (invalid)
+./filter_program MovingAverage 4 0.01 semnal.txt
+ 	Moving Average fără parametru
+./filter_program MovingAverage 0.01 semnal.txt
+	Low Pass cu frecvență negativă
+./filter_program LowPass -100 0.01 semnal.txt
+	High Pass cu dt = 0
+./filter_program HighPass 1000 0 semnal.txt
+	Bandpass cu ordine inversă (fmin > fmax)
+./filter_program Bandpass 3000 100 0.01 semnal.txt
+	Median cu ordin par
+./filter_program Median 4 0.01 semnal.txt
+	Filtru inexistent
+./filter_program NotARealFilter 3 0.01 semnal.txt
+	Lipsă argumente
+./filter_program
+   
+   
+  
+  
