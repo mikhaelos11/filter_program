@@ -9,7 +9,13 @@
 ./filter_program Bandpass 80 1000 0.0000226757 semnal.txt
 	//Median (ordin 5)
 ./filter_program Median 5 0.01 semnal.txt
-	
+	//LMS (ordin 5)
+./filter_program LMS 0.01 8 noise.wav 0.01 voice.wav > output.wav
+
+	//FFT spectrum
+./filter_program FFT 0.01 semnal.txt > spectrum.txt
+./filter_program FFT 0.01 roses.wav > spectrum.txt
+
 	
 	
 	 Comenzi invalide – programul trebuie să afișeze eroare

@@ -11,13 +11,13 @@
 #include "filters.h"
 #include <stdlib.h>
 
-int compare_floats(const void* a, const void* b) {
-    float fa = *(const float*)a;
-    float fb = *(const float*)b;
-    return (fa > fb) - (fa < fb);
+int compare_doubles(const void* a, const void* b) {
+    double da = *(const double*)a;
+    double db = *(const double*)b;
+    return (da > db) - (da < db);
 }
 
-void apply_median_filter(double* input, int size, int N, double* output) {
+void apply_median_filter(const double* input, int size, int N, double* output) {
     if (N <= 1 || N % 2 == 0 || size < N) return;
 
     int m = N / 2;
@@ -36,7 +36,7 @@ void apply_median_filter(double* input, int size, int N, double* output) {
                 window[count++] = input[idx];
         }
 
-        qsort(window, count, sizeof(double), compare_floats);
+        qsort(window, count, sizeof(double), compare_doubles);
         output[i] = window[count / 2];
     }
 

@@ -179,6 +179,75 @@ int main(int argc, char *argv[]) {
 
 	    apply_high_pass(input_data, data_size, cutoff_freq, sampling_period, output_data);
 	}
+	else if (strcmp(filter_name, "LMS") == 0) {
+		if (argc != 8) {
+			fprintf(stderr, "Usage: %s LMS mu order noise_file period data_file\n", argv[0]);
+			free(input_data);
+			free(output_data);
+			return 1;
+		}
+		char* endptr;
+		double mu = strtod(argv[2], &endptr);
+		if (*endptr != '\0' || mu <= 0) {
+			fprintf(stderr, "Error: Invalid mu parameter.\n");
+			free(input_data);
+			free(output_data);
+			return 1;
+		}
+
+		long order_long = strtol(argv[3], &endptr, 10);
+		if (*endptr != '\0' || order_long <= 0) {
+			fprintf(stderr, "Error: Invalid order parameter.\n");
+			free(input_data);
+			free(output_data);
+			return 1;
+		}
+		int order = (int)order_long;
+
+		const char* noise_file = argv[4];
+		int noise_size = 0;
+		double* noise_data = NULL;
+
+		if (strstr(noise_file, ".wav") != NULL) {
+			noise_data = read_wav_file(noise_file, &noise_size);
+		} else {
+			noise_data = read_signal_data(noise_file, &noise_size);
+		}
+
+		if (!noise_data) {
+			fprintf(stderr, "Error: Could not read noise data.\n");
+			free(input_data);
+			free(output_data);
+			return 1;
+		}
+
+		if (noise_size != data_size) {
+			fprintf(stderr, "Error: Noise and signal must have same length.\n");
+			free(input_data);
+			free(noise_data);
+			free(output_data);
+			return 1;
+		}
+
+		apply_lms_filter(input_data, noise_data, data_size, mu, order, output_data);
+
+		free(noise_data);
+	}
+	else if (strcmp(filter_name, "FFT") == 0) {
+		if (argc != 5) {
+			fprintf(stderr, "Usage: %s FFT period data_file\n", argv[0]);
+			free(input_data);
+			free(output_data);
+			return 1;
+		}
+
+		apply_fft_spectrum(input_data, data_size, output_data);
+
+		// Afișăm spectrul direct
+		for (int i = 0; i < data_size; i++) {
+			printf("%.6f\n", output_data[i]);
+		}
+	}
 
 	else 
 	{
@@ -187,13 +256,22 @@ int main(int argc, char *argv[]) {
         free(output_data);
         return 1;
 	}
+
+	//Daca fisierul de intrare este .wav, scriem rezultatul in fisierul de iesire
 	// Afișăm rezultatul la stdout
-    for (int i = 0; i < data_size; i++) {
-        printf("%.6f\n", output_data[i]);
+    if (strstr(data_source, ".wav") != NULL) 
+	{
+    write_wav_file("output.wav", output_data, data_size, sampling_period);
+    printf("Filtered WAV saved as output.wav\n");
+	} 
+	else {
+    	for (int i = 0; i < data_size; i++) 
+		{
+        	printf("%.6f\n", output_data[i]);
     }
 
     free(input_data);
     free(output_data);
 	return 0;
+	}
 }
-

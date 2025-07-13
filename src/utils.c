@@ -38,8 +38,8 @@ double* read_signal_data(const char* source, int* size_out) {
     int count = 0;
     char line[MAX_LINE_LENGTH];
     while (fgets(line, sizeof(line), file)) {
-        float value;
-        if (sscanf(line, "%f", &value) == 1) {
+        double value;
+        if (sscanf(line, "%lf", &value) == 1) {
             if (count >= capacity) {
                 capacity *= 2;
                 double* temp = realloc(data, capacity * sizeof(double));
@@ -91,4 +91,29 @@ double* read_wav_file(const char* filename, int* num_samples) {
     *num_samples = (int)read_count;
     sf_close(file);
     return data;
+}
+void write_wav_file(const char* filename, const double* data, int num_samples, double sampling_period) {
+    SF_INFO sfinfo;
+    sfinfo.frames = num_samples;
+    //sfinfo.samplerate = (int)(1.0 / sampling_period);
+    sfinfo.samplerate = 44100; // Set a default sample rate, adjust as needed
+    sfinfo.channels = 1;
+    sfinfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_16;
+
+    SNDFILE* file = sf_open(filename, SFM_WRITE, &sfinfo);
+    if (!file) {
+        fprintf(stderr, "Error opening output WAV file: %s\n", filename);
+        return;
+    }
+
+    float* buffer = malloc(num_samples * sizeof(float));
+    for (int i = 0; i < num_samples; i++) {
+        buffer[i] = (float)data[i];
+        if (buffer[i] > 1.0f) buffer[i] = 1.0f;
+        if (buffer[i] < -1.0f) buffer[i] = -1.0f;
+    }
+
+    sf_write_float(file, buffer, num_samples);
+    sf_close(file);
+    free(buffer);
 }
